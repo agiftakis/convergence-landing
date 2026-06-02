@@ -592,8 +592,171 @@
       color: var(--text-dim);
     }
 
+    /* ============ LIVE TELEMETRY / STATS ============ */
+    .telemetry {
+      background: var(--panel);
+      border: 1px solid var(--panel-border);
+      border-radius: 4px;
+      overflow: hidden;
+      margin-top: 32px;
+    }
+    .telemetry-header {
+      background: #0c1311;
+      border-bottom: 1px solid var(--panel-border);
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .telemetry-header .dot {
+      width: 11px; height: 11px; border-radius: 50%;
+      background: #2a3530;
+    }
+    .telemetry-header .dot.green { background: var(--green-dim); }
+    .telemetry-header .title {
+      margin-left: 14px;
+      color: var(--text-dim);
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+    .telemetry-header .live {
+      margin-left: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: var(--green);
+      text-transform: uppercase;
+    }
+    .live-pulse {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 8px var(--green-glow);
+      animation: live-blink 1.4s ease-in-out infinite;
+    }
+    @keyframes live-blink {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.7); }
+    }
+    .telemetry-body { padding: 28px 24px; }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+    .stat-card {
+      background: var(--bg-deep);
+      border: 1px solid var(--panel-border);
+      padding: 24px 22px;
+      transition: all 0.2s;
+    }
+    .stat-card:hover {
+      border-color: var(--green-dim);
+      transform: translateY(-2px);
+      box-shadow: 0 0 18px rgba(159, 239, 0, 0.08);
+    }
+    .stat-card .label {
+      color: var(--text-dim);
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .stat-card .value {
+      color: var(--green);
+      font-family: var(--display);
+      font-size: 34px;
+      font-weight: 700;
+      line-height: 1;
+      text-shadow: 0 0 16px var(--green-glow);
+      font-variant-numeric: tabular-nums;
+    }
+    .stat-card .value.muted {
+      color: var(--text-faint);
+      text-shadow: none;
+      font-size: 28px;
+    }
+    .stat-card .value.origin-val {
+      font-size: 22px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .stat-card .value .flag { font-size: 26px; }
+    .stat-card .sub {
+      color: var(--text-faint);
+      font-size: 11px;
+      letter-spacing: 1px;
+      margin-top: 8px;
+    }
+
+    /* Top origins breakdown */
+    .origins {
+      margin-top: 24px;
+      border-top: 1px dashed var(--panel-border);
+      padding-top: 22px;
+    }
+    .origins .origins-label {
+      color: var(--text-dim);
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .origins .origins-label::before { content: '› '; color: var(--green); }
+    .origin-row {
+      display: grid;
+      grid-template-columns: 150px 1fr 56px;
+      align-items: center;
+      gap: 14px;
+      padding: 7px 0;
+    }
+    .origin-row .name {
+      font-size: 13px;
+      color: var(--text);
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .origin-row .name .flag { margin-right: 8px; }
+    .origin-track {
+      height: 8px;
+      background: var(--bg-deep);
+      border: 1px solid var(--panel-border);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .origin-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--green-dim), var(--green));
+      box-shadow: 0 0 10px var(--green-glow);
+      width: 0;
+      transition: width 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    .origin-row .count {
+      font-family: var(--display);
+      font-size: 13px;
+      color: var(--green);
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    .telemetry-note {
+      margin-top: 22px;
+      color: var(--text-faint);
+      font-size: 11px;
+      letter-spacing: 0.5px;
+      line-height: 1.6;
+    }
+    .telemetry-note span { color: var(--green-dim); }
+
     /* ============ RESPONSIVE ============ */
     @media (max-width: 900px) {
+      .stat-grid { grid-template-columns: 1fr 1fr; }
+      .origin-row { grid-template-columns: 110px 1fr 44px; gap: 10px; }
       .two-col { grid-template-columns: 1fr; gap: 40px; }
       .keys-grid { grid-template-columns: 1fr; }
       .req-grid { grid-template-columns: 1fr 1fr; }
@@ -862,6 +1025,57 @@
     </div>
   </section>
 
+  <!-- LIVE TELEMETRY -->
+  <section class="content-section" id="stats">
+    <div class="section-wrap">
+      <div class="section-label">// Live</div>
+      <h2 class="section-title">Signal from <span class="accent">the field</span></h2>
+
+      <div class="telemetry">
+        <div class="telemetry-header">
+          <span class="dot green"></span><span class="dot"></span><span class="dot"></span>
+          <span class="title">convergence@telemetry: ~ $ tail -f live_feed</span>
+          <span class="live"><span class="live-pulse"></span> Live</span>
+        </div>
+        <div class="telemetry-body">
+          <div class="stat-grid">
+            <div class="stat-card">
+              <div class="label">Visits Today</div>
+              <div class="value muted" id="stat-today">···</div>
+              <div class="sub" id="stat-today-date">&nbsp;</div>
+            </div>
+            <div class="stat-card">
+              <div class="label">Total Visits</div>
+              <div class="value muted" id="stat-total">···</div>
+              <div class="sub">since deployment</div>
+            </div>
+            <div class="stat-card">
+              <div class="label">.exe Downloads</div>
+              <div class="value muted" id="stat-downloads">···</div>
+              <div class="sub">all releases · via GitHub</div>
+            </div>
+            <div class="stat-card">
+              <div class="label">Your Origin</div>
+              <div class="value muted origin-val" id="stat-origin">···</div>
+              <div class="sub" id="stat-origin-sub">&nbsp;</div>
+            </div>
+          </div>
+
+          <div class="origins">
+            <div class="origins-label">Top origins (by session)</div>
+            <div id="origins-list">
+              <div class="telemetry-note" id="origins-empty">› collecting signal<span>...</span></div>
+            </div>
+          </div>
+
+          <div class="telemetry-note">
+            <span>›</span> Visits are counted once per browser session. Download totals are pulled live from GitHub Releases (the source of truth). No cookies, no third-party trackers, no accounts.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- FINAL CTA -->
   <section class="final-cta" id="download">
     <div class="section-wrap">
@@ -905,10 +1119,161 @@
     // Confirmation click on download
     document.querySelectorAll('.btn-download').forEach(btn => {
       btn.addEventListener('click', () => {
-        // Could add analytics here later
+        // Actual download counts are tracked server-side by GitHub Releases (see telemetry below)
         console.log('[convergence] download initiated');
       });
     });
+
+    /* ============ LIVE TELEMETRY ============ */
+    (function () {
+      // ---- CONFIG (safe to edit) ----
+      const COUNTER_NS   = 'convergence-agiftakis';      // your unique namespace on counterapi.dev (auto-created)
+      const GH_REPO      = 'agiftakis/convergence';      // owner/repo used for live download counts
+      const COUNTER_BASE = 'https://api.counterapi.dev/v1';
+      // Countries shown individually in "Top origins". Anyone outside this list rolls into "Other".
+      const WATCHLIST    = ['US', 'GB', 'CA', 'DE', 'IN', 'AU', 'FR', 'NL', 'BR', 'JP', 'GR'];
+
+      const $ = (id) => document.getElementById(id);
+
+      // To stop counting yourself, run once in the browser console: localStorage.setItem('cv_optout','1')
+      const OPTED_OUT   = localStorage.getItem('cv_optout') === '1';
+      // A visit is counted only once per browser session (refreshes don't inflate it).
+      const NEW_SESSION = !sessionStorage.getItem('cv_seen');
+
+      const todayKey = (() => {
+        const d = new Date(), p = (n) => String(n).padStart(2, '0');
+        return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+      })();
+
+      const flagEmoji = (cc) => {
+        if (!cc || cc.length !== 2) return '\uD83C\uDF10';
+        const A = 0x1F1E6, c = cc.toUpperCase();
+        return String.fromCodePoint(A + c.charCodeAt(0) - 65, A + c.charCodeAt(1) - 65);
+      };
+      const countryName = (cc) => {
+        try { return new Intl.DisplayNames(['en'], { type: 'region' }).of(cc) || cc; }
+        catch (e) { return cc; }
+      };
+      const fmt = (n) => Number(n).toLocaleString('en-US');
+
+      function animateTo(el, target) {
+        if (target == null || isNaN(target)) { el.textContent = '\u2014'; el.classList.remove('muted'); return; }
+        el.classList.remove('muted');
+        const dur = 900, start = performance.now();
+        (function tick(now) {
+          const t = Math.min(1, (now - start) / dur);
+          const eased = 1 - Math.pow(1 - t, 3);
+          el.textContent = fmt(Math.round(target * eased));
+          if (t < 1) requestAnimationFrame(tick);
+        })(start);
+      }
+
+      async function counterUp(key) {
+        const r = await fetch(COUNTER_BASE + '/' + COUNTER_NS + '/' + key + '/up');
+        if (!r.ok) throw new Error('up');
+        return (await r.json()).count;
+      }
+      async function counterGet(key) {
+        const r = await fetch(COUNTER_BASE + '/' + COUNTER_NS + '/' + key + '/');
+        if (!r.ok) throw new Error('get');
+        return (await r.json()).count;
+      }
+
+      // ---- 1. VISITS (total + today) ----
+      (async () => {
+        try {
+          let total, today;
+          if (NEW_SESSION && !OPTED_OUT) {
+            sessionStorage.setItem('cv_seen', '1');
+            [total, today] = await Promise.all([
+              counterUp('visits-total'),
+              counterUp('visits-' + todayKey)
+            ]);
+          } else {
+            [total, today] = await Promise.all([
+              counterGet('visits-total').catch(() => null),
+              counterGet('visits-' + todayKey).catch(() => null)
+            ]);
+          }
+          animateTo($('stat-total'), total);
+          animateTo($('stat-today'), today);
+          $('stat-today-date').textContent = todayKey;
+        } catch (e) {
+          $('stat-total').textContent = '\u2014';
+          $('stat-today').textContent = '\u2014';
+        }
+      })();
+
+      // ---- 2. DOWNLOADS (GitHub Releases — the source of truth) ----
+      (async () => {
+        try {
+          const r = await fetch('https://api.github.com/repos/' + GH_REPO + '/releases');
+          if (!r.ok) throw new Error('gh');
+          const releases = await r.json();
+          let dl = 0;
+          releases.forEach((rel) => (rel.assets || []).forEach((a) => { dl += (a.download_count || 0); }));
+          animateTo($('stat-downloads'), dl);
+        } catch (e) {
+          $('stat-downloads').textContent = '\u2014';
+        }
+      })();
+
+      // ---- 3. COUNTRY (this visitor + rolling top-origins tally) ----
+      (async () => {
+        let cc = null, name = null, flag = null;
+        try {
+          const d = await (await fetch('https://ipwho.is/')).json();
+          if (d && d.success) { cc = d.country_code; name = d.country; flag = (d.flag && d.flag.emoji) || flagEmoji(cc); }
+        } catch (e) {}
+        if (!cc) {
+          try {
+            const d = await (await fetch('https://get.geojs.io/v1/ip/geo.json')).json();
+            if (d && d.country_code) { cc = d.country_code; name = d.country; flag = flagEmoji(cc); }
+          } catch (e) {}
+        }
+
+        const originEl = $('stat-origin');
+        if (cc) {
+          originEl.classList.remove('muted');
+          originEl.innerHTML = '<span class="flag">' + flag + '</span><span>' + cc + '</span>';
+          $('stat-origin-sub').textContent = name || countryName(cc);
+        } else {
+          originEl.textContent = '\u2014';
+          $('stat-origin-sub').textContent = 'lookup unavailable';
+        }
+
+        if (cc && NEW_SESSION && !OPTED_OUT) {
+          counterUp('country-' + (WATCHLIST.includes(cc) ? cc : 'OTHER')).catch(() => {});
+        }
+
+        const keys = WATCHLIST.concat(['OTHER']);
+        const results = await Promise.allSettled(keys.map((k) => counterGet('country-' + k)));
+        const rows = [];
+        results.forEach((res, i) => {
+          const v = res.status === 'fulfilled' ? res.value : 0;
+          if (v > 0) rows.push({ code: keys[i], count: v });
+        });
+        rows.sort((a, b) => b.count - a.count);
+
+        const list = $('origins-list');
+        if (rows.length === 0) return; // keep the "collecting signal" note
+        const max = rows[0].count;
+        list.innerHTML = rows.slice(0, 8).map((row) => {
+          const label = row.code === 'OTHER'
+            ? '\uD83C\uDF10 Other'
+            : '<span class="flag">' + flagEmoji(row.code) + '</span>' + countryName(row.code);
+          const pct = Math.max(4, Math.round((row.count / max) * 100));
+          return '<div class="origin-row">' +
+                   '<span class="name">' + label + '</span>' +
+                   '<span class="origin-track"><span class="origin-fill" data-w="' + pct + '"></span></span>' +
+                   '<span class="count">' + fmt(row.count) + '</span>' +
+                 '</div>';
+        }).join('');
+        requestAnimationFrame(() => {
+          list.querySelectorAll('.origin-fill').forEach((el) => { el.style.width = el.dataset.w + '%'; });
+        });
+      })();
+    })();
   </script>
 </body>
 </html>
